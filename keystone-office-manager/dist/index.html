@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Keystone Office Manager - Admin Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS CDN for instant styling -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#001e40",
+                        "primary-container": "#003366",
+                        "primary-fixed": "#d5e3ff",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#799dd6",
+                        "secondary": "#5c5f61",
+                        "secondary-container": "#e0e3e5",
+                        "secondary-fixed": "#e0e3e5",
+                        "on-secondary-container": "#626567",
+                        "tertiary": "#0e1f32",
+                        "tertiary-container": "#243448",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface": "#f9f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f0f3ff",
+                        "surface-container": "#e7eeff",
+                        "surface-container-high": "#dee8ff",
+                        "surface-container-highest": "#d8e3fb",
+                        "on-surface": "#111c2d",
+                        "on-surface-variant": "#43474f",
+                        "outline": "#737780",
+                        "outline-variant": "#c3c6d1",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6"
+                    },
+                    fontFamily: {
+                        "display": ["Hanken Grotesk", "sans-serif"],
+                        "headline": ["Hanken Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "code": ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+  <script type="module" crossorigin src="/assets/index-ChrNSnyb.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-C0bJTLyK.css">
+</head>
+<body class="bg-surface text-on-surface antialiased transition-colors duration-300">
+    <div class="flex h-screen overflow-hidden">
+
+        <!-- Sidebar Navigation Drawer (Desktop) -->
+        <aside id="sidebar-drawer" class="hidden md:flex flex-col h-full w-80 bg-surface dark:bg-[#0d1626] border-r border-outline-variant dark:border-slate-800 py-6 z-50 transition-colors duration-300">
+            <!-- Brand Header -->
+            <div class="px-6 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-primary-container dark:bg-sky-500/20 flex items-center justify-center text-on-primary dark:text-sky-400 shadow-sm">
+                        <span class="material-symbols-outlined text-2xl">grid_view</span>
+                    </div>
+                    <div>
+                        <h2 class="font-headline text-lg font-bold text-primary dark:text-white tracking-tight">Keystone Office</h2>
+                        <p class="font-body text-xs text-on-surface-variant dark:text-slate-400">Enterprise Manager</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Badge -->
+            <div class="mx-4 p-3 bg-surface-container-low dark:bg-slate-900/60 rounded-xl border border-outline-variant/50 dark:border-slate-800 flex items-center mb-6">
+                <div class="relative">
+                    <img class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/20 dark:ring-sky-400/30" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250" alt="Admin Profile"/>
+                    <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white dark:border-slate-900 rounded-full"></span>
+                </div>
+                <div class="ml-3 overflow-hidden">
+                    <p class="font-body text-sm font-semibold text-primary dark:text-white truncate">Keystone Admin</p>
+                    <p class="text-[10px] font-bold text-on-surface-variant dark:text-slate-400 uppercase tracking-wider">Enterprise Admin</p>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex-1 px-3 space-y-1" id="desktop-nav">
+                <button data-target-tab="dashboard" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-full text-left font-body text-sm font-medium transition-all duration-200 bg-secondary-container dark:bg-sky-950/60 text-on-secondary-container dark:text-sky-300">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </button>
+                <button data-target-tab="departments" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-full text-left font-body text-sm font-medium transition-all duration-200 text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800">
+                    <span class="material-symbols-outlined">domain</span>
+                    <span>Departments</span>
+                </button>
+                <button data-target-tab="leaves" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-full text-left font-body text-sm font-medium transition-all duration-200 text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800 relative">
+                    <span class="material-symbols-outlined">event_busy</span>
+                    <span>Leave Requests</span>
+                    <span id="nav-leave-badge" class="ml-auto bg-error text-white text-[10px] font-bold px-2 py-0.5 rounded-full">12</span>
+                </button>
+                <button data-target-tab="rooms" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-full text-left font-body text-sm font-medium transition-all duration-200 text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800">
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    <span>Room Booking</span>
+                </button>
+                <button data-target-tab="settings" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-full text-left font-body text-sm font-medium transition-all duration-200 text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span>Settings</span>
+                </button>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="px-6 mt-auto pt-4 border-t border-outline-variant dark:border-slate-800 flex items-center justify-between">
+                <p class="font-code text-xs text-outline dark:text-slate-500">v2.4.0 • Enterprise</p>
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-slate-800 text-on-surface-variant dark:text-slate-300 transition-colors" title="Toggle Light/Dark Theme">
+                    <span class="material-symbols-outlined text-lg">dark_mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col min-w-0 overflow-y-auto custom-scrollbar pb-24 md:pb-6">
+            <!-- Top App Bar -->
+            <header class="flex justify-between items-center w-full px-6 h-16 bg-surface dark:bg-[#0d1626] border-b border-outline-variant dark:border-slate-800 sticky top-0 z-40 transition-colors duration-300">
+                <div class="flex items-center gap-3">
+                    <button id="mobile-menu-btn" class="p-2 hover:bg-surface-container-high dark:hover:bg-slate-800 rounded-full md:hidden text-on-surface">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <h1 id="page-title" class="font-headline text-xl font-bold text-primary dark:text-white">Admin Dashboard</h1>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <!-- Global Search -->
+                    <div class="hidden lg:flex items-center bg-surface-container-low dark:bg-slate-900 border border-outline-variant dark:border-slate-700 rounded-full px-4 py-1.5 focus-within:ring-2 ring-primary/20 dark:ring-sky-500/30 transition-all">
+                        <span class="material-symbols-outlined text-outline dark:text-slate-400 text-lg mr-2">search</span>
+                        <input type="text" id="global-search" placeholder="Global search..." class="bg-transparent border-none focus:ring-0 text-sm w-64 p-0 text-on-surface dark:text-white placeholder:text-outline"/>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <!-- Notifications Dropdown Trigger -->
+                        <div class="relative">
+                            <button id="notif-btn" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high dark:hover:bg-slate-800 transition-colors relative text-on-surface-variant dark:text-slate-300">
+                                <span class="material-symbols-outlined">notifications</span>
+                                <span class="absolute top-2 right-2 w-2.5 h-2.5 bg-error rounded-full"></span>
+                            </button>
+                            <!-- Notifications Popup -->
+                            <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 rounded-2xl shadow-xl z-50 p-4 animate-scale-up">
+                                <div class="flex justify-between items-center pb-3 border-b border-outline-variant dark:border-slate-800">
+                                    <h4 class="font-headline font-semibold text-sm text-primary dark:text-white">Notifications</h4>
+                                    <button id="mark-all-read" class="text-xs text-primary dark:text-sky-400 hover:underline">Mark all read</button>
+                                </div>
+                                <div class="divide-y divide-outline-variant dark:divide-slate-800 max-h-64 overflow-y-auto custom-scrollbar" id="notif-list">
+                                    <!-- Rendered dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Quick Action -->
+                        <button id="chat-btn" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high dark:hover:bg-slate-800 transition-colors text-on-surface-variant dark:text-slate-300" title="Open Admin Chat">
+                            <span class="material-symbols-outlined">chat_bubble</span>
+                        </button>
+
+                        <div class="w-[1px] h-6 bg-outline-variant dark:bg-slate-800 mx-1"></div>
+
+                        <!-- Profile Avatar -->
+                        <img class="w-8 h-8 rounded-full ring-2 ring-primary/10 cursor-pointer" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250" alt="User Avatar" id="profile-btn"/>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Container for Tab Views -->
+            <div class="p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto w-full flex-1">
+
+                <!-- VIEW 1: DASHBOARD (Default) -->
+                <div id="tab-dashboard" class="tab-content space-y-6">
+                    <!-- Welcome Header Banner -->
+                    <section class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <div>
+                            <h2 class="font-headline text-2xl lg:text-3xl font-bold text-primary dark:text-white">Welcome back, Admin</h2>
+                            <p class="font-body text-sm text-on-surface-variant dark:text-slate-400">Here's what's happening at Keystone HQ today.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <button id="export-report-btn" class="px-5 py-2.5 bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-700 rounded-xl font-body text-xs font-semibold text-primary dark:text-sky-400 hover:bg-surface-container-low dark:hover:bg-slate-800 transition-all flex items-center gap-2 shadow-sm">
+                                <span class="material-symbols-outlined text-base">download</span> Export Report
+                            </button>
+                            <button id="add-employee-btn" class="px-5 py-2.5 bg-primary dark:bg-sky-600 text-on-primary rounded-xl font-body text-xs font-semibold hover:opacity-95 shadow-md shadow-primary/20 transition-all flex items-center gap-2">
+                                <span class="material-symbols-outlined text-base">add</span> New Employee
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Summary Cards Bento Grid -->
+                    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Total Employees Card -->
+                        <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="p-2 bg-primary-container/10 dark:bg-sky-500/10 rounded-xl">
+                                    <span class="material-symbols-outlined text-primary dark:text-sky-400">group</span>
+                                </div>
+                                <span id="stat-growth" class="font-body text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-full">+4%</span>
+                            </div>
+                            <p class="font-body text-xs font-semibold text-on-surface-variant dark:text-slate-400 uppercase tracking-wider">Total Employees</p>
+                            <p id="stat-total-emp" class="font-headline text-3xl font-bold text-primary dark:text-white mt-1">1,284</p>
+                        </div>
+
+                        <!-- Active Tasks Card -->
+                        <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="p-2 bg-surface-container-highest dark:bg-slate-800 rounded-xl">
+                                    <span class="material-symbols-outlined text-primary dark:text-sky-400">assignment</span>
+                                </div>
+                                <span class="font-body text-xs font-medium text-on-surface-variant dark:text-slate-400">On Track</span>
+                            </div>
+                            <p class="font-body text-xs font-semibold text-on-surface-variant dark:text-slate-400 uppercase tracking-wider">Active Tasks</p>
+                            <p class="font-headline text-3xl font-bold text-primary dark:text-white mt-1">84</p>
+                        </div>
+
+                        <!-- Pending Leaves Card -->
+                        <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="p-2 bg-error-container/20 rounded-xl">
+                                    <span class="material-symbols-outlined text-error">event_busy</span>
+                                </div>
+                                <span class="font-body text-xs font-bold text-error bg-error-container/60 dark:bg-red-950/60 dark:text-red-400 px-2.5 py-1 rounded-full">High</span>
+                            </div>
+                            <p class="font-body text-xs font-semibold text-on-surface-variant dark:text-slate-400 uppercase tracking-wider">Pending Leaves</p>
+                            <p id="stat-pending-leaves" class="font-headline text-3xl font-bold text-primary dark:text-white mt-1">12</p>
+                        </div>
+
+                        <!-- System Health Card -->
+                        <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="p-2 bg-surface-container-highest dark:bg-slate-800 rounded-xl">
+                                    <span class="material-symbols-outlined text-primary dark:text-sky-400">health_and_safety</span>
+                                </div>
+                                <span class="font-body text-xs font-bold text-emerald-600 dark:text-emerald-400">Stable</span>
+                            </div>
+                            <p class="font-body text-xs font-semibold text-on-surface-variant dark:text-slate-400 uppercase tracking-wider">System Health</p>
+                            <p class="font-headline text-3xl font-bold text-primary dark:text-white mt-1">99.8%</p>
+                        </div>
+                    </section>
+
+                    <!-- Main Grid Section -->
+                    <section class="grid grid-cols-12 gap-6">
+                        <!-- Activity Table Section (Left 8 cols) -->
+                        <div class="col-span-12 xl:col-span-8 bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+                            <div class="px-6 py-4 border-b border-outline-variant dark:border-slate-800 flex justify-between items-center bg-surface-container-lowest dark:bg-slate-900">
+                                <div>
+                                    <h3 class="font-headline text-lg font-bold text-primary dark:text-white">Recent Activity</h3>
+                                    <p class="text-xs text-on-surface-variant dark:text-slate-400">Live operational logs across all departments</p>
+                                </div>
+                                <button id="view-all-activity" class="text-primary dark:text-sky-400 font-body text-xs font-semibold hover:underline">View All</button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead class="bg-surface-container-low dark:bg-slate-800/50 border-b border-outline-variant dark:border-slate-800">
+                                        <tr>
+                                            <th class="px-6 py-3 font-body text-xs font-semibold text-on-surface-variant dark:text-slate-400 uppercase tracking-wider">EMPLOYEE</th>
+                                            <th class="px-6 py-3 font-body text-xs font-semibold text-on-surface-variant dark:text-slate-400 uppercase tracking-wider">ACTION</th>
+                                            <th class="px-6 py-3 font-body text-xs font-semibold text-on-surface-variant dark:text-slate-400 uppercase tracking-wider">TIMESTAMP</th>
+                                            <th class="px-6 py-3 font-body text-xs font-semibold text-on-surface-variant dark:text-slate-400 uppercase tracking-wider">STATUS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="activity-table-body" class="divide-y divide-outline-variant dark:divide-slate-800">
+                                        <!-- Rendered dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Side Widgets (Right 4 cols) -->
+                        <div class="col-span-12 xl:col-span-4 flex flex-col gap-6">
+                            <!-- Department Performance Chart -->
+                            <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 rounded-2xl p-6 shadow-sm flex-1">
+                                <h3 class="font-headline text-lg font-bold text-primary dark:text-white mb-6">Department Performance</h3>
+                                <div class="space-y-5" id="dept-performance-list">
+                                    <!-- Rendered dynamically -->
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-outline-variant dark:border-slate-800">
+                                    <div class="flex items-center gap-3 text-on-surface-variant dark:text-slate-400">
+                                        <span class="material-symbols-outlined text-primary dark:text-sky-400 text-lg">insights</span>
+                                        <p class="font-body text-xs italic">Overall output is 12% higher than last quarter.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- System Advisory Widget -->
+                            <div class="bg-primary-container dark:bg-slate-800 text-on-primary-container rounded-2xl p-6 shadow-sm relative overflow-hidden">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="material-symbols-outlined text-sky-300">info</span>
+                                    <h4 class="font-headline text-base font-bold text-white">System Advisory</h4>
+                                </div>
+                                <p class="font-body text-xs mb-5 text-sky-100/90 leading-relaxed">Scheduled server migration will occur at 02:00 AM EST tonight. Some services may experience temporary latency.</p>
+                                <button id="view-schedule-btn" class="w-full py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl text-white font-body text-xs font-semibold transition-colors">
+                                    View Full Schedule
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- VIEW 2: DEPARTMENTS -->
+                <div id="tab-departments" class="tab-content hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="font-headline text-2xl font-bold text-primary dark:text-white">Department Overview</h2>
+                            <p class="font-body text-sm text-on-surface-variant dark:text-slate-400">Manage structure, headcounts, and leadership</p>
+                        </div>
+                        <button class="px-4 py-2 bg-primary dark:bg-sky-600 text-white rounded-xl text-xs font-semibold flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">add</span> New Department
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="departments-grid">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- VIEW 3: LEAVE REQUESTS -->
+                <div id="tab-leaves" class="tab-content hidden space-y-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div>
+                            <h2 class="font-headline text-2xl font-bold text-primary dark:text-white">Leave Requests</h2>
+                            <p class="font-body text-sm text-on-surface-variant dark:text-slate-400">Review and approve employee time-off submissions</p>
+                        </div>
+                        <div class="flex gap-2 bg-surface-container-low dark:bg-slate-800 p-1 rounded-xl">
+                            <button data-leave-filter="all" class="leave-filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 shadow-sm text-primary dark:text-white">All</button>
+                            <button data-leave-filter="Pending" class="leave-filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold text-on-surface-variant dark:text-slate-400 hover:text-primary">Pending</button>
+                            <button data-leave-filter="Approved" class="leave-filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold text-on-surface-variant dark:text-slate-400 hover:text-primary">Approved</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead class="border-b border-outline-variant dark:border-slate-800 text-xs uppercase text-on-surface-variant dark:text-slate-400">
+                                    <tr>
+                                        <th class="py-3 px-4">EMPLOYEE</th>
+                                        <th class="py-3 px-4">TYPE</th>
+                                        <th class="py-3 px-4">DATES</th>
+                                        <th class="py-3 px-4">DURATION</th>
+                                        <th class="py-3 px-4">REASON</th>
+                                        <th class="py-3 px-4">STATUS</th>
+                                        <th class="py-3 px-4 text-right">ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leaves-table-body" class="divide-y divide-outline-variant dark:divide-slate-800 text-sm">
+                                    <!-- Rendered dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 4: ROOM BOOKING -->
+                <div id="tab-rooms" class="tab-content hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="font-headline text-2xl font-bold text-primary dark:text-white">Room Booking & Spaces</h2>
+                            <p class="font-body text-sm text-on-surface-variant dark:text-slate-400">Schedule conference rooms and shared workstations</p>
+                        </div>
+                        <button id="book-room-btn" class="px-4 py-2 bg-primary dark:bg-sky-600 text-white rounded-xl text-xs font-semibold flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">add</span> Book Space
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="rooms-grid">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- VIEW 5: SETTINGS -->
+                <div id="tab-settings" class="tab-content hidden space-y-6">
+                    <div>
+                        <h2 class="font-headline text-2xl font-bold text-primary dark:text-white">Enterprise Settings</h2>
+                        <p class="font-body text-sm text-on-surface-variant dark:text-slate-400">System configurations, security, and administrative preferences</p>
+                    </div>
+
+                    <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-6 max-w-4xl">
+                        <div>
+                            <h3 class="font-headline font-bold text-base text-primary dark:text-white mb-4">Organization Profile</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-on-surface-variant dark:text-slate-400 mb-1">Organization Name</label>
+                                    <input type="text" value="Keystone Enterprise Solutions" class="w-full text-sm bg-surface-container-low dark:bg-slate-800 border-outline-variant dark:border-slate-700 rounded-xl p-2.5 dark:text-white"/>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-on-surface-variant dark:text-slate-400 mb-1">Admin Email</label>
+                                    <input type="email" value="admin@keystone.io" class="w-full text-sm bg-surface-container-low dark:bg-slate-800 border-outline-variant dark:border-slate-700 rounded-xl p-2.5 dark:text-white"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-outline-variant dark:border-slate-800">
+                            <h3 class="font-headline font-bold text-base text-primary dark:text-white mb-4">Security & Access Control</h3>
+                            <div class="flex items-center justify-between py-2">
+                                <div>
+                                    <p class="text-sm font-semibold text-on-surface dark:text-white">Two-Factor Authentication (2FA)</p>
+                                    <p class="text-xs text-on-surface-variant dark:text-slate-400">Require 2FA for all administrator accounts</p>
+                                </div>
+                                <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary h-5 w-5"/>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-outline-variant dark:border-slate-800 flex justify-end gap-3">
+                            <button id="save-settings-btn" class="px-5 py-2.5 bg-primary dark:bg-sky-600 text-white rounded-xl text-xs font-semibold">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="mt-auto px-6 py-6 border-t border-outline-variant dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-on-surface-variant dark:text-slate-400">
+                <p>© 2026 Keystone Enterprise Solutions. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-primary dark:hover:text-sky-400 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-primary dark:hover:text-sky-400 transition-colors">Support Desk</a>
+                    <a href="#" class="hover:text-primary dark:hover:text-sky-400 transition-colors">API Documentation</a>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Mobile Navigation Shell (Bottom Navigation Bar) -->
+    <nav class="md:hidden fixed bottom-0 w-full flex justify-around items-center h-16 bg-surface dark:bg-slate-900 border-t border-outline-variant dark:border-slate-800 px-2 z-50 shadow-lg" id="mobile-nav">
+        <button data-target-tab="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center text-primary dark:text-sky-400 px-3 py-1">
+            <span class="material-symbols-outlined text-xl">dashboard</span>
+            <span class="font-body text-[10px] font-semibold">Home</span>
+        </button>
+        <button data-target-tab="departments" class="mobile-nav-btn flex flex-col items-center justify-center text-on-surface-variant dark:text-slate-400 px-3 py-1">
+            <span class="material-symbols-outlined text-xl">domain</span>
+            <span class="font-body text-[10px]">Depts</span>
+        </button>
+        <button data-target-tab="leaves" class="mobile-nav-btn flex flex-col items-center justify-center text-on-surface-variant dark:text-slate-400 px-3 py-1">
+            <span class="material-symbols-outlined text-xl">event_busy</span>
+            <span class="font-body text-[10px]">Leaves</span>
+        </button>
+        <button data-target-tab="rooms" class="mobile-nav-btn flex flex-col items-center justify-center text-on-surface-variant dark:text-slate-400 px-3 py-1">
+            <span class="material-symbols-outlined text-xl">calendar_month</span>
+            <span class="font-body text-[10px]">Rooms</span>
+        </button>
+        <button data-target-tab="settings" class="mobile-nav-btn flex flex-col items-center justify-center text-on-surface-variant dark:text-slate-400 px-3 py-1">
+            <span class="material-symbols-outlined text-xl">settings</span>
+            <span class="font-body text-[10px]">Settings</span>
+        </button>
+    </nav>
+
+    <!-- MODAL 1: NEW EMPLOYEE -->
+    <div id="modal-employee" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 rounded-3xl p-6 w-full max-w-lg shadow-2xl animate-scale-up">
+            <div class="flex justify-between items-center pb-4 border-b border-outline-variant dark:border-slate-800">
+                <h3 class="font-headline font-bold text-lg text-primary dark:text-white">Add New Employee</h3>
+                <button class="close-modal text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <form id="form-new-employee" class="space-y-4 py-4">
+                <div>
+                    <label class="block text-xs font-semibold text-on-surface-variant dark:text-slate-400 mb-1">Full Name</label>
+                    <input type="text" id="emp-name" required placeholder="e.g. Sarah Jenkins" class="w-full text-sm bg-surface-container-low dark:bg-slate-800 border-outline-variant dark:border-slate-700 rounded-xl p-2.5 dark:text-white"/>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-on-surface-variant dark:text-slate-400 mb-1">Email Address</label>
+                        <input type="email" id="emp-email" required placeholder="s.jenkins@keystone.io" class="w-full text-sm bg-surface-container-low dark:bg-slate-800 border-outline-variant dark:border-slate-700 rounded-xl p-2.5 dark:text-white"/>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-on-surface-variant dark:text-slate-400 mb-1">Department</label>
+                        <select id="emp-dept" class="w-full text-sm bg-surface-container-low dark:bg-slate-800 border-outline-variant dark:border-slate-700 rounded-xl p-2.5 dark:text-white">
+                            <option value="Product & Design">Product & Design</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Operations">Operations</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Human Resources">Human Resources</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-on-surface-variant dark:text-slate-400 mb-1">Role Title</label>
+                        <input type="text" id="emp-role" required placeholder="Senior Engineer" class="w-full text-sm bg-surface-container-low dark:bg-slate-800 border-outline-variant dark:border-slate-700 rounded-xl p-2.5 dark:text-white"/>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-on-surface-variant dark:text-slate-400 mb-1">Office Location</label>
+                        <input type="text" id="emp-location" placeholder="New York HQ" class="w-full text-sm bg-surface-container-low dark:bg-slate-800 border-outline-variant dark:border-slate-700 rounded-xl p-2.5 dark:text-white"/>
+                    </div>
+                </div>
+                <div class="pt-4 border-t border-outline-variant dark:border-slate-800 flex justify-end gap-3">
+                    <button type="button" class="close-modal px-4 py-2 border border-outline-variant dark:border-slate-700 rounded-xl text-xs font-semibold text-on-surface-variant">Cancel</button>
+                    <button type="submit" class="px-5 py-2 bg-primary dark:bg-sky-600 text-white rounded-xl text-xs font-semibold">Save Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: EXPORT REPORT -->
+    <div id="modal-export" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant dark:border-slate-800 rounded-3xl p-6 w-full max-w-md shadow-2xl animate-scale-up">
+            <div class="flex justify-between items-center pb-4 border-b border-outline-variant dark:border-slate-800">
+                <h3 class="font-headline font-bold text-lg text-primary dark:text-white">Export Executive Report</h3>
+                <button class="close-modal text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <div class="py-4 space-y-4">
+                <p class="text-xs text-on-surface-variant dark:text-slate-400">Select report parameters for export:</p>
+                <div class="space-y-2">
+                    <label class="flex items-center gap-3 p-3 bg-surface-container-low dark:bg-slate-800 rounded-xl cursor-pointer">
+                        <input type="radio" name="export-format" value="pdf" checked class="text-primary focus:ring-primary"/>
+                        <span class="text-sm font-semibold text-on-surface dark:text-white">PDF Executive Summary</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-3 bg-surface-container-low dark:bg-slate-800 rounded-xl cursor-pointer">
+                        <input type="radio" name="export-format" value="csv" class="text-primary focus:ring-primary"/>
+                        <span class="text-sm font-semibold text-on-surface dark:text-white">CSV Raw Data Export</span>
+                    </label>
+                </div>
+                <div class="pt-4 flex justify-end gap-3">
+                    <button type="button" class="close-modal px-4 py-2 border border-outline-variant rounded-xl text-xs font-semibold">Cancel</button>
+                    <button id="trigger-download" class="px-5 py-2 bg-primary dark:bg-sky-600 text-white rounded-xl text-xs font-semibold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">download</span> Download Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed top-20 right-6 z-50 transform translate-y-[-100%] opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-primary text-white dark:bg-sky-600 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+            <span class="material-symbols-outlined text-emerald-400">check_circle</span>
+            <span id="toast-message" class="text-xs font-semibold">Action completed successfully</span>
+        </div>
+    </div>
+
+</body>
+</html>

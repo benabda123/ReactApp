@@ -1,0 +1,82 @@
+/* Keystone Custom CSS & Animation Utilities */
+
+@layer base {
+  :root {
+    --primary: #001e40;
+    --primary-container: #003366;
+    --on-primary: #ffffff;
+    --surface: #f9f9ff;
+    --surface-container-low: #f0f3ff;
+    --surface-container-high: #dee8ff;
+    --on-surface: #111c2d;
+    --on-surface-variant: #43474f;
+    --outline-variant: #c3c6d1;
+  }
+
+  .dark {
+    --primary: #a7c8ff;
+    --primary-container: #00478d;
+    --on-primary: #003062;
+    --surface: #0b1321;
+    --surface-container-low: #111c2d;
+    --surface-container-high: #1a273e;
+    --on-surface: #e0e8f8;
+    --on-surface-variant: #9da8b9;
+    --outline-variant: #2d3b54;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--on-surface);
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* Custom scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #c3c6d1;
+  border-radius: 9999px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #38485d;
+}
+
+/* Glassmorphism & Animations */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.dark .glass-panel {
+  background: rgba(17, 28, 45, 0.85);
+}
+
+.chart-bar {
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
